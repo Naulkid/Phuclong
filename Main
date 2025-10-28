@@ -1,0 +1,97 @@
+# Sơ Đồ Ca Sử Dụng - Website Quán Phúc Long
+
+```mermaid
+graph TD
+    subgraph A. Tác Nhân Bên Ngoài
+        KH[Khách Hàng]
+        NV[Nhân Viên]
+        QL[Quản Lý]
+        HTTT[Hệ Thống Thanh Toán]
+    end
+
+    subgraph B. Ca Sử Dụng Của Khách Hàng
+        B1[Đăng ký tài khoản]
+        B2[Đăng nhập]
+        B3[Xem menu đồ uống]
+        B4[Tìm kiếm đồ uống]
+        B5[Xem chi tiết sản phẩm]
+        B6[Thêm vào giỏ hàng]
+        B7[Đặt hàng]
+        B7a[Chọn phương thức thanh toán]
+        B7b[Chọn hình thức nhận hàng]
+        B8[Thanh toán trực tuyến]
+        B9[Xem lịch sử đơn hàng]
+        B10[Hủy đơn hàng]
+    end
+
+    subgraph C. Ca Sử Dụng Của Nhân Viên
+        C1[Đăng nhập]
+        C2[Quản lý đơn hàng]
+        C2a[Xem danh sách đơn hàng]
+        C2b[Xác nhận đơn hàng]
+        C2c[Cập nhật trạng thái đơn hàng]
+        C3[Quản lý sản phẩm]
+        C3a[Xem danh sách sản phẩm]
+        C3b[Cập nhật trạng thái sản phẩm]
+    end
+
+    subgraph D. Ca Sử Dụng Của Quản Lý
+        D1[Quản lý nhân sự]
+        D1a[Thêm/Sửa/Xóa nhân viên]
+        D1b[Phân quyền hệ thống]
+        D2[Quản lý sản phẩm]
+        D2a[Thêm/Sửa/Xóa sản phẩm]
+        D2b[Cập nhật giá cả, khuyến mãi]
+        D3[Quản lý kho nguyên liệu]
+        D4[Xem báo cáo - thống kê]
+        D4a[Thống kê doanh thu]
+        D4b[Thống kê sản phẩm bán chạy]
+        D4c[Báo cáo tồn kho]
+    end
+
+    %% Kết nối các tác nhân với ca sử dụng
+    KH --> B1
+    KH --> B2
+    KH --> B3
+    KH --> B4
+    KH --> B5
+    KH --> B6
+    KH --> B7
+    KH --> B8
+    KH --> B9
+    KH --> B10
+
+    NV --> C1
+    NV --> C2
+    NV --> C3
+    NV --> B7
+    NV --> B9
+
+    QL --> D1
+    QL --> D2
+    QL --> D3
+    QL --> D4
+    QL --> C2
+    QL --> C3
+
+    HTTT --> B8
+
+    %% Quan hệ kế thừa
+    NV --|> KH
+    QL --|> NV
+
+    %% Quan hệ include
+    B7 -.->|includes| B7a
+    B7 -.->|includes| B7b
+    C2 -.->|includes| C2a
+    C2 -.->|includes| C2b
+    C2 -.->|includes| C2c
+    C3 -.->|includes| C3a
+    C3 -.->|includes| C3b
+    D1 -.->|includes| D1a
+    D1 -.->|includes| D1b
+    D2 -.->|includes| D2a
+    D2 -.->|includes| D2b
+    D4 -.->|includes| D4a
+    D4 -.->|includes| D4b
+    D4 -.->|includes| D4c
